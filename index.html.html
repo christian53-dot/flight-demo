@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luxury Flight Demo</title>
+<style>
+:root{--wine:#541522;--gold:#c7a15a;--ink:#21191a;--muted:#786d6e;--paper:#fffdfb}
+*{box-sizing:border-box}body{margin:0;background:#f3eeee;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(135deg,#3d0d18,#681d2d);color:white;padding:28px 20px 24px}
+.brand{font-size:12px;letter-spacing:3px;color:#e8ce9a;font-weight:bold}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:30px;margin:16px 0 8px}
+header p{font-size:12px;letter-spacing:1px;color:#f0dfe2;margin:0}
+.notice{background:#fff4d9;color:#674d16;padding:11px 16px;font-size:12px;text-align:center;border-bottom:1px solid #ead9ac}
+main{max-width:680px;margin:22px auto;padding:0 14px 40px}
+.tabs{display:flex;background:#e6dddd;padding:4px;border-radius:12px;margin-bottom:16px}
+.tabs button{flex:1;border:0;padding:12px;border-radius:9px;background:transparent;font-weight:bold;color:#67595a}
+.tabs button.active{background:white;color:var(--wine);box-shadow:0 2px 8px #0001}
+.card{background:var(--paper);border-radius:16px;padding:20px;box-shadow:0 8px 28px #34151b12;margin-bottom:16px}
+.card h2{font:normal 23px Georgia,serif;margin:0 0 16px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+input{width:100%;padding:12px;border:1px solid #ddd1d2;border-radius:9px;font-size:15px;background:white}
+button.primary{width:100%;padding:13px;border:0;border-radius:9px;background:var(--wine);color:white;font-weight:bold;margin-top:14px;font-size:14px}
+.result{border:1px solid #e7dfe0;border-radius:13px;padding:16px;margin-top:16px}
+.topline,.route,.meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pill{font-size:10px;letter-spacing:.8px;border:1px solid #d7bd82;color:#7d5a19;border-radius:30px;padding:6px 9px;font-weight:bold}
+.airports{font: bold 27px Georgia,serif;margin:16px 0 4px}
+.city{font-size:12px;color:var(--muted)}
+.plane{color:var(--gold);font-size:22px}
+.rule{border-top:1px solid #eee4e4;margin:16px 0}
+.meta div{flex:1}.meta small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.meta strong{font-size:13px}
+.status{font-weight:bold;color:var(--wine);margin-top:15px}
+.progress{height:7px;background:#eee5e5;border-radius:10px;margin:12px 0;overflow:hidden}.progress span{display:block;width:20%;height:100%;background:var(--gold)}
+small.note{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:14px}
+footer{text-align:center;color:#817779;font-size:11px;line-height:1.6;padding:12px}
+.hidden{display:none}.error{color:#a22;font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="brand">LUXURY JOURNEY PREVIEW</div><h1>Your journey, beautifully imagined.</h1><p>INDEPENDENT BOOKING & FLIGHT-TRACKING DEMO</p></header>
+<div class="notice"><strong>DEMO ONLY</strong> · Not issued by Emirates or any airline · No real booking or live flight data</div>
+<main>
+<div class="tabs"><button class="active" id="bookingTab">Booking lookup</button><button id="trackingTab">Flight tracker</button></div>
+<section class="card" id="bookingPanel">
+<h2>Find a demo booking</h2>
+<label for="ref">Demo reference</label><input id="ref" placeholder="Enter demo reference" autocomplete="off">
+<button class="primary" id="search">Search demo booking</button>
+<div id="bookingResult"></div>
+</section>
+<section class="card hidden" id="trackingPanel">
+<h2>Flight tracking preview</h2>
+<div id="trackingResult"></div>
+</section>
+<footer>Independent demonstration only. This page is not affiliated with Emirates. References and flight details are fictional examples. No ticket, reservation, PNR, or live aircraft tracking is provided.</footer>
+</main>
+<script>
+const demo={name:"Alex Morgan",ref:"DEMO-782451",from:"Lagos (LOS)",to:"Dubai (DXB)",flight:"EK 782",date:"15 December 2026",status:"Scheduled — simulated"};
+const $=id=>document.getElementById(id);
+function card(){return `<div class="result"><div class="topline"><strong>DEMO BOOKING DETAILS</strong><span class="pill">SAMPLE ONLY</span></div><div style="margin-top:17px"><small class="city">PASSENGER NAME</small><div style="font:24px Georgia,serif;margin-top:4px">${demo.name}</div></div><div class="route"><div><div class="airports">LOS</div><div class="city">${demo.from}</div></div><div class="plane">✈</div><div style="text-align:right"><div class="airports">DXB</div><div class="city">${demo.to}</div></div></div><div class="rule"></div><div class="meta"><div><small>FLIGHT</small><strong>${demo.flight}</strong></div><div><small>TRAVEL DATE</small><strong>${demo.date}</strong></div><div><small>REFERENCE</small><strong>${demo.ref}</strong></div></div><div class="status">${demo.status}</div><small class="note">This is fictional demonstration information, not an airline-issued reservation.</small></div>`}
+$("search").onclick=()=>{const q=$("ref").value.trim().toUpperCase();$("bookingResult").innerHTML=q===demo.ref?card():'<div class="error">No matching demo record. Try DEMO-782451.</div>'};
+$("bookingTab").onclick=()=>{ $("bookingPanel").classList.remove("hidden");$("trackingPanel").classList.add("hidden");$("bookingTab").classList.add("active");$("trackingTab").classList.remove("active")};
+$("trackingTab").onclick=()=>{$("bookingPanel").classList.add("hidden");$("trackingPanel").classList.remove("hidden");$("trackingTab").classList.add("active");$("bookingTab").classList.remove("active");$("trackingResult").innerHTML=card()+`<div class="result"><strong>Journey progress illustration</strong><div class="progress"><span></span></div><small class="note">Illustrative progress only. This page does not connect to aircraft, airport, or airline tracking systems.</small></div>`};
+</script>
+</body></html>
